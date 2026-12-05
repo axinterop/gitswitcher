@@ -27,6 +27,12 @@ pub struct Profile {
 }
 
 fn main() {
+    let cwd = get_current_working_directory();
+    if !is_git_repository(&cwd) {
+        eprintln!("Not git repo.");
+        return;
+    }
+
     let profiles = load_profiles();
     print_profiles(&profiles);
     let index = prompt_profile_index(profiles.len());
